@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Jennifer - Dia dos Namorados</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@400;700&display=swap');
+
+    body {
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(135deg, #4a0e1e 0%, #7c0d2e 100%);
+      overflow: hidden;
+    }
+
+    .envelope {
+      transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+
+    .envelope:hover {
+      transform: scale(1.08) rotate(3deg);
+    }
+
+    .envelope.open {
+      transform: scale(0.65) translateY(-100px) rotate(-8deg);
+    }
+
+    .letter {
+      display: none;
+      opacity: 0;
+      transition: all 1.5s ease;
+      transform: translateY(80px);
+      font-family: 'Dancing Script', cursive;
+      max-height: 420px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #e11d48 #fff;
+    }
+
+    .letter.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .heart-seal {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    .rose {
+      position: absolute;
+      font-size: 2rem;
+      animation: floatRose 15s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatRose {
+      0% { transform: translateY(100vh) rotate(0deg); }
+      100% { transform: translateY(-120vh) rotate(360deg); }
+    }
+
+    .letter::-webkit-scrollbar {
+      width: 6px;
+    }
+    .letter::-webkit-scrollbar-thumb {
+      background: #e11d48;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center relative text-white">
+
+  <!-- Rosas flutuantes -->
+  <div id="roses"></div>
+
+  <div class="relative z-10 max-w-2xl mx-auto text-center px-6 py-12">
+    <h1 class="text-5xl md:text-6xl font-bold mb-8 tracking-wide">
+      Meu Amor ❤️
+    </h1>
+
+    <!-- Envelope -->
+    <div id="envelope" class="envelope mx-auto w-96 h-64 bg-gradient-to-br from-red-100 to-pink-100 rounded-2xl shadow-2xl relative flex items-center justify-center border-8 border-red-800" onclick="openEnvelope()">
+      
+      <div class="absolute inset-0 bg-gradient-to-br from-red-200 to-pink-200 rounded-2xl" style="clip-path: polygon(0 0, 100% 0, 50% 60%, 0 100%);"></div>
+      
+      <!-- Selo com coração -->
+      <div class="heart-seal absolute -top-8 left-1/2 transform -translate-x-1/2 w-20 h-20 bg-red-600 rounded-full flex items-center justify-center shadow-xl border-4 border-white">
+        <span class="text-4xl">❤️</span>
+      </div>
+
+      <div class="text-red-900 text-center z-10">
+        <p class="text-sm tracking-widest font-medium">Para: Jennifer</p>
+      </div>
+    </div>
+
+    <!-- Carta com scroll -->
+    <div id="letter" class="letter mx-auto mt-8 bg-white text-red-900 p-10 rounded-3xl shadow-2xl text-left leading-relaxed text-lg">
+      <div class="text-center mb-8">
+        <span class="text-4xl">💌</span>
+      </div>
+      
+      <p class="mb-6">Jennifer, meu amor,</p>
+      <p class="mb-6">Estamos no nosso segundo Dia dos Namorados e logo estaremos completando 2 anos de namoro. Hoje posso dizer com certeza que não conhecia o que era amor verdadeiro até te encontrar.</p>
+      <p class="mb-6">Nunca pensei que iria encontrar a pessoa mais especial da minha vida em um jogo online. Com o tempo jogando, brincando, e hoje não consigo imaginar minha vida mais sem ti, pois me traz tanta alegria quando estamos juntos e tanta tristeza e vazio quando não estou contigo.</p>
+      <p class="mb-6">É algo inimaginável pra mim não ter sua presença. Tudo que sonho você tem que estar junto. Quero envelhecer ao seu lado, criar nossa família, nossas conquistas, viajar o mundo e explorar tudo juntos.</p>
+      <p class="mb-6">Me perdoa pelas minhas falhas, eu prometo que sempre irei melhorar pra poder te dar toda felicidade que você merece por fazer meus dias mais felizes também.</p>
+      <p class="mb-10">Eu te amo, pra sempre serei seu,</p>
+      
+      <p class="text-right font-bold text-2xl">João Paulo ❤️</p>
+    </div>
+  </div>
+
+  <!-- YouTube Player -->
+  <iframe id="youtubePlayer" 
+          width="0" 
+          height="0" 
+          src="https://www.youtube.com/embed/BVpJVE7gSdU?autoplay=1&loop=1&playlist=BVpJVE7gSdU&controls=0&modestbranding=1&rel=0" 
+          frameborder="0" 
+          allow="autoplay">
+  </iframe>
+
+  <script>
+    function createFloatingRoses() {
+      const container = document.getElementById('roses');
+      for (let i = 0; i < 25; i++) {
+        const rose = document.createElement('div');
+        rose.className = 'rose';
+        rose.textContent = ['🌹', '💖', '🌸'][Math.floor(Math.random() * 3)];
+        rose.style.left = Math.random() * 100 + 'vw';
+        rose.style.animationDuration = (Math.random() * 10 + 14) + 's';
+        rose.style.animationDelay = '-' + Math.random() * 20 + 's';
+        container.appendChild(rose);
+      }
+    }
+
+    function openEnvelope() {
+      const envelope = document.getElementById('envelope');
+      const letter = document.getElementById('letter');
+      
+      envelope.classList.add('open');
+      
+      setTimeout(() => {
+        letter.classList.add('show');
+      }, 800);
+    }
+
+    window.onload = () => {
+      createFloatingRoses();
+      
+      setTimeout(() => {
+        document.getElementById('envelope').classList.add('animate-pulse');
+      }, 1200);
+    };
+  </script>
+</body>
+</html>
